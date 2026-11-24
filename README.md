@@ -1,0 +1,14 @@
+# NA Systems
+
+Buildless dark-themed product website for https://na-systems.github.io.
+Publish this repository's root through GitHub Pages. No build step or dependencies.
+The `.nojekyll` marker enables ordinary static-file hosting.
+
+Preview with `python -m http.server 8081` from this directory and open
+http://localhost:8081. All styling and images are local.
+
+AON is the first product. Its own website, downloads and invitations live at
+https://aonx.nekoweb.org. The download button links directly to the current signed
+release. The sibling app's `scripts/prepare-web-release.cjs` updates release.json
+and the static fallback link here as part of preparing a new public release.
+Upload the AON download artifacts before publishing updated links here.
