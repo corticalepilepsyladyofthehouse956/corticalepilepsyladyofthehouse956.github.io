@@ -1,6 +1,6 @@
-# NA Systems
+# neverantes
 
-Buildless dark-themed product website for https://na-systems.github.io.
+Buildless dark-themed product website for https://neverantes.github.io.
 Publish this repository's root through GitHub Pages. No build step or dependencies.
 The `.nojekyll` marker enables ordinary static-file hosting.
 
