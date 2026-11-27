@@ -12,3 +12,11 @@ https://aonx.nekoweb.org. The download button links directly to the current sign
 release at the stable `/downloads/AON.exe` address. The sibling app's `scripts/prepare-web-release.cjs` updates release.json
 and the static fallback link here as part of preparing a new public release.
 Upload the AON download artifacts before publishing updated links here.
+
+## License
+
+The original website source is licensed under [BSD-2-Clause-Patent](LICENSE).
+Copyright (c) 2026, neverantes.
+
+Linked applications are separate works; this website license does not change
+their licenses or third-party notices.
