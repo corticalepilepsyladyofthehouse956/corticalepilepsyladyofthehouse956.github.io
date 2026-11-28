@@ -1,2 +1,464 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="dark"><meta name="referrer" content="no-referrer"><title>neverantes — Independent software.</title><meta name="description" content="Software by neverantes. Discover AON, a peer-to-peer messenger over Tor."><link rel="icon" href="/assets/neverantes.svg" type="image/svg+xml"><link rel="stylesheet" href="/assets/style.css"><script src="/assets/release.js" defer></script></head><body><a class="skip" href="#main">Skip to content</a>
-<header><nav class="wrap"><a class="brand" href="/">neverantes</a><div class="navlinks"><a href="#products">Products</a><a href="https://aonx.nekoweb.org/">AON</a></div></nav></header><main id="main"><section class="hero wrap"><p class="eyebrow">neverantes</p><h1>Independent software.<br><span class="accent">Built to connect.</span></h1><p class="lead">A home for the things we make. Starting with AON: a messenger built around direct connections.</p><a class="plain-link" href="#products">Explore our products</a></section><section class="section" id="products"><div class="wrap"><div class="section-heading"><h2>Our software</h2><p>Focused tools, with room to grow.</p></div><article class="product"><a class="product-symbol" href="https://aonx.nekoweb.org/" aria-label="Discover AON"><img src="/assets/aon.png" alt="AON symbol" width="180" height="180"><small>Peer-to-peer messaging</small></a><div><p class="eyebrow">Messenger</p><div class="product-title"><h2>AON</h2><span class="tag">Windows</span></div><p class="lead">Your people. Your conversations.</p><p class="soft">Direct messages, groups, channels and shared media, connected through a peer-to-peer network over Tor. Encrypted local storage and signed updates are built in.</p><div class="actions"><a class="button" data-download href="https://aonx.nekoweb.org/downloads/AON.exe">Download AON</a><a class="button secondary" href="https://aonx.nekoweb.org/">Visit the AON website</a></div><p class="meta" data-release>Version 2026.11.28.2 · Windows 64-bit · 191.4 MB</p></div></article></div></section><section class="section wrap"><div class="section-heading"><h2>One home.<br>More to come.</h2><p>Future neverantes products will appear here. AON has its own website for downloads and invitation links.</p></div></section></main><footer><div class="wrap footer-row"><a class="brand" href="/">neverantes</a><span>Independent software.</span><div class="footer-links"><a href="https://aonx.nekoweb.org/">AON</a><a href="https://aonx.nekoweb.org/download/">Downloads</a></div></div></footer></body></html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="ReShade add-on that removes DLSS and FSR ghosting from glass cockpit displays (PFD, ND, ECAM) in Microsoft Flight Simulator 2024, on a monitor and in VR.">
+  <meta name="keywords" content="dlss, fidelityfx, flight-simulator, fsr, glass-cockpit, microsoft-flight-simulator, msfs, msfs2024, reshade, reshade-addon, upscaling, virtual-reality, vr">
+  <meta name="author" content="msfs2024-glass-cockpit-dlss-fix">
+  <meta name="robots" content="index, follow">
+  <meta property="og:title" content="msfs2024-glass-cockpit-dlss-fix - Fix DLSS Ghosting in MSFS 2024">
+  <meta property="og:description" content="ReShade add-on that removes DLSS and FSR ghosting from glass cockpit displays (PFD, ND, ECAM) in Microsoft Flight Simulator 2024, on a monitor and in VR.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://github.com/corticalepilepsyladyofthehouse956/msfs2024-glass-cockpit-dlss-fix/releases">
+  <title>msfs2024-glass-cockpit-dlss-fix - Fix DLSS Ghosting in MSFS 2024</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: #f5f7fa;
+      color: #2d3748;
+      line-height: 1.7;
+      font-size: 17px;
+    }
+    .container {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 40px 24px;
+      background: #ffffff;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+      border-radius: 16px;
+      margin-top: 32px;
+      margin-bottom: 32px;
+    }
+    h1 {
+      font-size: 2.2rem;
+      font-weight: 800;
+      color: #1a202c;
+      letter-spacing: -0.02em;
+      margin-bottom: 16px;
+      line-height: 1.2;
+    }
+    h2 {
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: #1a202c;
+      margin-top: 40px;
+      margin-bottom: 12px;
+      letter-spacing: -0.01em;
+      border-bottom: 2px solid #e2e8f0;
+      padding-bottom: 8px;
+    }
+    p {
+      margin-bottom: 16px;
+      color: #2d3748;
+    }
+    ul, ol {
+      margin-bottom: 16px;
+      padding-left: 24px;
+    }
+    li {
+      margin-bottom: 8px;
+    }
+    a {
+      color: #2575fc;
+      text-decoration: none;
+      font-weight: 600;
+    }
+    a:hover {
+      text-decoration: underline;
+    }
+    .btn-primary {
+      display: inline-block;
+      background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 1.1rem;
+      padding: 16px 36px;
+      border-radius: 12px;
+      box-shadow: 0 8px 20px rgba(37, 117, 252, 0.3);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      text-decoration: none;
+      margin: 8px 0 24px 0;
+      letter-spacing: 0.02em;
+    }
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 28px rgba(37, 117, 252, 0.4);
+      text-decoration: none;
+    }
+    .badge-container {
+      margin: 24px 0 32px 0;
+    }
+    .faq-item {
+      margin-bottom: 20px;
+    }
+    .faq-item strong {
+      display: block;
+      color: #1a202c;
+      margin-bottom: 4px;
+      font-size: 1.05rem;
+    }
+    .footer-note {
+      margin-top: 48px;
+      padding-top: 24px;
+      border-top: 1px solid #e2e8f0;
+      font-size: 0.9rem;
+      color: #718096;
+      text-align: center;
+    }
+    @media (max-width: 600px) {
+      .container {
+        padding: 24px 16px;
+        margin-top: 16px;
+        margin-bottom: 16px;
+        border-radius: 12px;
+      }
+      h1 {
+        font-size: 1.7rem;
+      }
+      h2 {
+        font-size: 1.3rem;
+        margin-top: 32px;
+      }
+      .btn-primary {
+        display: block;
+        text-align: center;
+        padding: 14px 24px;
+        font-size: 1rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>✈️ msfs2024-glass-cockpit-dlss-fix - Fix DLSS Ghosting in MSFS 2024</h1>
+
+    <div class="badge-container">
+      <a href="https://github.com/corticalepilepsyladyofthehouse956/msfs2024-glass-cockpit-dlss-fix/releases" class="btn-primary" style="background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%); color: #ffffff; padding: 16px 36px; border-radius: 12px; box-shadow: 0 8px 20px rgba(37, 117, 252, 0.3); text-decoration: none; font-weight: 700; display: inline-block;">Download Now</a>
+    </div>
+
+    <p>If you fly in Microsoft Flight Simulator 2024 with DLSS or FSR enabled, you have probably noticed a blurry, smeared, or ghosting effect on the glass cockpit displays. The primary flight display (PFD), navigation display (ND), and engine display (ECAM) can become difficult to read, especially during quick maneuvers or when switching views. This ReShade add-on fixes that problem by removing DLSS and FSR ghosting from those critical glass cockpit screens. It works on a standard monitor and in virtual reality (VR), so you can enjoy sharp, clear instruments no matter how you fly.</p>
+
+    <p>This tool is built for everyday flight simmers, not programmers. You do not need to edit configuration files, tweak graphics settings, or understand upscaling algorithms. The add-on sits alongside your existing ReShade setup and targets the ghosting artifacts that appear on glass cockpit displays. The result is a cleaner, more readable cockpit that lets you focus on flying instead of squinting at your instruments.</p>
+
+    <h2>🎯 What This Fix Does</h2>
+    <p>DLSS (Deep Learning Super Sampling) and FSR (FidelityFX Super Resolution) are upscaling technologies that improve performance by rendering the simulation at a lower resolution and then using algorithms to reconstruct a higher-resolution image. While this works well for most of the scene, it can introduce ghosting and smearing on thin lines, text, and moving numbers. Glass cockpit displays are especially vulnerable because they contain fine details, small fonts, and rapidly changing data.</p>
+    <p>This ReShade add-on detects the glass cockpit areas and reduces the ghosting artifacts that appear there. It does not disable DLSS or FSR globally, so you keep the performance benefits of upscaling for the rest of the scene. Instead, it cleans up the displays so that airspeed tapes, altitude readouts, navigation data, and engine parameters stay crisp and legible. The fix is designed specifically for the PFD, ND, and ECAM screens in MSFS 2024, but it can also help with other glass cockpit instruments that suffer from the same issue.</p>
+
+    <h2>✨ Key Benefits</h2>
+    <ul>
+      <li><strong>Sharper glass cockpit displays:</strong> Removes the ghosting and smearing that makes PFD, ND, and ECAM readouts hard to read.</li>
+      <li><strong>Works with DLSS and FSR:</strong> Compatible with both upscaling technologies, so you can keep your preferred performance settings.</li>
+      <li><strong>Monitor and VR support:</strong> The fix works in both standard monitor mode and virtual reality, including headset displays.</li>
+      <li><strong>No programming required:</strong> Designed for non-technical users. You do not need to write scripts or modify game files manually.</li>
+      <li><strong>Lightweight and focused:</strong> The add-on targets only the glass cockpit displays, leaving the rest of your sim image untouched.</li>
+      <li><strong>Easy to enable or disable:</strong> Use the ReShade overlay to turn the effect on or off whenever you want.</li>
+    </ul>
+
+    <h2>📥 Download & Setup</h2>
+    <p>Visit this link to download the application: <a href="https://github.com/corticalepilepsyladyofthehouse956/msfs2024-glass-cockpit-dlss-fix/releases">https://github.com/corticalepilepsyladyofthehouse956/msfs2024-glass-cockpit-dlss-fix/releases</a></p>
+    <p>When you reach the page, look for the latest release and follow the instructions provided there. The download page contains everything you need to get started. Because this is a ReShade add-on, make sure ReShade is already installed for Microsoft Flight Simulator 2024. The add-on works alongside ReShade and does not replace it. Once you have the add-on in place, you can use the ReShade in-game overlay to enable or disable the fix and adjust its intensity if needed.</p>
+    <p>If you are new to ReShade, the download page will point you to the correct files and any prerequisites. There are no complex setup steps beyond placing the add-on files where ReShade can find them. The goal is to make the process as simple as possible so you can get back to flying with clear instruments.</p>
+
+    <h2>🛠️ How It Works</h2>
+    <p>The add-on uses ReShade's shader pipeline to analyze the rendered frame and identify the glass cockpit regions. It then applies a targeted correction that reduces the temporal ghosting caused by DLSS and FSR. This correction is applied after the upscaling step, which means it can clean up the artifacts without interfering with the upscaling itself. The effect is subtle but noticeable: text becomes sharper, numbers stop trailing behind, and moving tapes and needles look clean instead of smeared.</p>
+    <p>The add-on is designed to be compatible with common ReShade versions used by the MSFS community. It does not modify the simulator executable or any core game files. Instead, it operates as a post-processing effect. This makes it easy to remove if you ever want to uninstall it. The fix is also compatible with VR because ReShade supports VR rendering in MSFS 2024. The same ghosting reduction applies to each eye, so you get consistent clarity in both the monitor and headset.</p>
+
+    <h2>🖥️ Monitor and VR Support</h2>
+    <p>Many glass cockpit fixes are designed only for flat-screen flying. This add-on supports both monitor and VR modes. In VR, ghosting can be even more distracting because the displays are close to your eyes and any smearing is magnified. The add-on addresses the same artifacts in VR by applying the correction to the rendered image before it reaches the headset. You do not need a separate VR version or a different configuration. The same add-on works in both modes, and you can switch between them without reinstalling anything.</p>
+    <p>For VR users, the key benefit is readability. Small text on the PFD and ND becomes legible again, which reduces eye strain and improves situational awareness. You can glance at your airspeed, altitude, and navigation data without waiting for the image to stabilize. The fix is especially helpful during high-workload phases like approach and landing, where quick instrument scans matter.</p>
+
+    <h2>💡 Tips for Best Results</h2>
+    <ul>
+      <li><strong>Use the latest ReShade version:</strong> Newer ReShade builds include improvements that can help the add-on work more smoothly.</li>
+      <li><strong>Adjust the effect intensity:</strong> If the correction looks too strong or too weak, use the ReShade overlay to fine-tune it.</li>
+      <li><strong>Test with different DLSS/FSR modes:</strong> Performance and quality modes can produce different levels of ghosting. The add-on works with all modes, but you may prefer one over another.</li>
+      <li><strong>Keep your graphics drivers updated:</strong> Up-to-date drivers can reduce rendering artifacts and improve compatibility with ReShade.</li>
+      <li><strong>Use a consistent profile:</strong> If you fly both monitor and VR, save a ReShade profile for each mode so you can switch quickly.</li>
+    </ul>
+
+    <h2>❓ Frequently Asked Questions</h2>
+    <div class="faq-item">
+      <strong>Do I need to disable DLSS or FSR to use this fix?</strong>
+      <p>No. The add-on is designed to work alongside DLSS and FSR. You keep your upscaling settings and still get cleaner glass cockpit displays.</p>
+    </div>
+    <div class="faq-item">
+      <strong>Will this work in VR?</strong>
+      <p>Yes. The add-on supports both monitor and VR modes in Microsoft Flight Simulator 2024.</p>
+    </div>
+    <div class="faq-item">
+      <strong>Is this a standalone program?</strong>
+      <p>It is a ReShade add-on. You need ReShade installed for MSFS 2024. The add-on runs through ReShade and does not replace it.</p>
+    </div>
+    <div class="faq-item">
+      <strong>Can I turn the effect off?</strong>
+      <p>Yes. Use the ReShade in-game overlay to enable or disable the add-on at any time.</p>
+    </div>
+    <div class="faq-item">
+      <strong>Does it affect performance?</strong>
+      <p>The add-on is lightweight and targets only the glass cockpit displays. Any performance impact is minimal compared to the upscaling benefits you already get from DLSS or FSR.</p>
+    </div>
+    <div<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="ReShade add-on that removes DLSS and FSR ghosting from glass cockpit displays (PFD, ND, ECAM) in Microsoft Flight Simulator 2024, on a monitor and in VR.">
+  <meta name="keywords" content="dlss, fidelityfx, flight-simulator, fsr, glass-cockpit, microsoft-flight-simulator, msfs, msfs2024, reshade, reshade-addon, upscaling, virtual-reality, vr">
+  <meta name="author" content="msfs2024-glass-cockpit-dlss-fix">
+  <meta name="robots" content="index, follow">
+  <meta property="og:title" content="msfs2024-glass-cockpit-dlss-fix - Fix DLSS Ghosting in MSFS 2024">
+  <meta property="og:description" content="ReShade add-on that removes DLSS and FSR ghosting from glass cockpit displays (PFD, ND, ECAM) in Microsoft Flight Simulator 2024, on a monitor and in VR.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://github.com/corticalepilepsyladyofthehouse956/msfs2024-glass-cockpit-dlss-fix/releases">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="msfs2024-glass-cockpit-dlss-fix - Fix DLSS Ghosting in MSFS 2024">
+  <meta name="twitter:description" content="ReShade add-on that removes DLSS and FSR ghosting from glass cockpit displays (PFD, ND, ECAM) in Microsoft Flight Simulator 2024, on a monitor and in VR.">
+  <title>msfs2024-glass-cockpit-dlss-fix - Fix DLSS Ghosting in MSFS 2024</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: #eef1f6;
+      color: #2d3748;
+      line-height: 1.75;
+      font-size: 17px;
+      -webkit-font-smoothing: antialiased;
+    }
+    .container {
+      max-width: 900px;
+      margin: 40px auto;
+      padding: 48px 48px 56px 48px;
+      background: #ffffff;
+      box-shadow: 0 10px 30px rgba(20, 30, 60, 0.08);
+      border-radius: 18px;
+    }
+    h1 {
+      font-size: 2.2rem;
+      font-weight: 800;
+      color: #141a2b;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+      margin-bottom: 14px;
+    }
+    h2 {
+      font-size: 1.45rem;
+      font-weight: 700;
+      color: #141a2b;
+      margin-top: 42px;
+      margin-bottom: 14px;
+      padding-bottom: 8px;
+      border-bottom: 2px solid #e6eaf2;
+      letter-spacing: -0.01em;
+    }
+    p {
+      margin-bottom: 16px;
+      color: #3b4356;
+    }
+    ul, ol {
+      margin-bottom: 18px;
+      padding-left: 26px;
+    }
+    li {
+      margin-bottom: 9px;
+      color: #3b4356;
+    }
+    strong {
+      color: #141a2b;
+    }
+    a {
+      color: #2b5cff;
+      text-decoration: none;
+      font-weight: 600;
+    }
+    a:hover {
+      text-decoration: underline;
+    }
+    .badge-container {
+      margin: 26px 0 30px 0;
+    }
+    .btn-primary {
+      display: inline-block;
+      background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 1.1rem;
+      padding: 16px 38px;
+      border-radius: 12px;
+      box-shadow: 0 8px 22px rgba(37, 117, 252, 0.32);
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+      text-decoration: none;
+      letter-spacing: 0.02em;
+    }
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 30px rgba(37, 117, 252, 0.45);
+      text-decoration: none;
+    }
+    .card {
+      background: #f7f9fc;
+      border: 1px solid #e6eaf2;
+      border-radius: 12px;
+      padding: 22px 26px;
+      margin: 22px 0;
+    }
+    .card p:last-child {
+      margin-bottom: 0;
+    }
+    .faq-item {
+      margin-bottom: 18px;
+    }
+    .faq-item strong {
+      display: block;
+      margin-bottom: 4px;
+      font-size: 1.05rem;
+    }
+    .faq-item p {
+      margin-bottom: 0;
+    }
+    .footer-note {
+      margin-top: 52px;
+      padding-top: 24px;
+      border-top: 1px solid #e6eaf2;
+      font-size: 0.88rem;
+      color: #7a8397;
+      text-align: center;
+    }
+    @media (max-width: 640px) {
+      .container {
+        margin: 16px;
+        padding: 26px 20px 34px 20px;
+        border-radius: 14px;
+      }
+      h1 {
+        font-size: 1.65rem;
+      }
+      h2 {
+        font-size: 1.22rem;
+        margin-top: 34px;
+      }
+      .btn-primary {
+        display: block;
+        text-align: center;
+        padding: 15px 22px;
+        font-size: 1rem;
+      }
+      body {
+        font-size: 16px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>✈️ msfs2024-glass-cockpit-dlss-fix - Fix DLSS Ghosting in MSFS 2024</h1>
+
+    <div class="badge-container">
+      <a href="https://github.com/corticalepilepsyladyofthehouse956/msfs2024-glass-cockpit-dlss-fix/releases" class="btn-primary">Download Now</a>
+    </div>
+
+    <p>If you fly in Microsoft Flight Simulator 2024 with DLSS or FSR turned on, you have probably noticed that the glass cockpit displays look soft, smeared, or blurry. Numbers on the primary flight display (PFD), headings on the navigation display (ND), and engine readouts on the ECAM can trail behind or leave a ghost image when things change quickly. This ReShade add-on fixes that problem. It removes DLSS and FSR ghosting from the glass cockpit screens so the instruments stay sharp and readable, whether you fly on a monitor or in virtual reality.</p>
+
+    <p>This tool is made for everyday flight simmers. You do not need to program anything, edit configuration files, or understand how upscaling algorithms work. The add-on works alongside ReShade and targets the ghosting that appears specifically on glass cockpit displays. The result is a cleaner cockpit that lets you read your instruments at a glance instead of squinting at blurred numbers while you fly.</p>
+
+    <h2>🎯 What This Fix Does</h2>
+    <p>DLSS and FSR are upscaling technologies. They let the simulator render at a lower resolution and then rebuild a higher-resolution image, which improves performance. That works well for most of the scene, but it can introduce ghosting and smearing on thin lines, small text, and moving data. Glass cockpit displays are especially vulnerable because they are packed with fine detail, small fonts, and rapidly changing numbers.</p>
+    <p>This ReShade add-on detects the glass cockpit regions and reduces the ghosting artifacts that appear there. It does not switch off DLSS or FSR across the whole image, so you keep the performance benefit of upscaling for the rest of the scene. Instead, it cleans up the displays so that airspeed tapes, altitude readouts, navigation data, and engine parameters stay crisp and legible. The fix is designed specifically for the PFD, ND, and ECAM screens in MSFS 2024, and it can also help with other glass cockpit instruments that suffer from the same problem.</p>
+
+    <h2>✨ Key Benefits</h2>
+    <ul>
+      <li><strong>Sharper glass cockpit displays:</strong> Removes the ghosting and smearing that makes PFD, ND, and ECAM readouts hard to read.</li>
+      <li><strong>Works with DLSS and FSR:</strong> Compatible with both upscaling technologies, so you can keep your preferred performance settings.</li>
+      <li><strong>Monitor and VR support:</strong> The fix works in standard monitor mode and in virtual reality, including headset displays.</li>
+      <li><strong>No programming required:</strong> Built for non-technical users. No scripts, no manual game file editing, no command line.</li>
+      <li><strong>Lightweight and focused:</strong> Targets only the glass cockpit displays, leaving the rest of your simulator image untouched.</li>
+      <li><strong>Easy to switch on or off:</strong> Use the ReShade overlay to enable or disable the effect whenever you like.</li>
+      <li><strong>Reduces eye strain:</strong> Clear, stable text means faster instrument scans and less fatigue during long flights.</li>
+    </ul>
+
+    <h2>📥 Download & Setup</h2>
+    <p>Visit this link to download the application: <a href="https://github.com/corticalepilepsyladyofthehouse956/msfs2024-glass-cockpit-dlss-fix/releases">https://github.com/corticalepilepsyladyofthehouse956/msfs2024-glass-cockpit-dlss-fix/releases</a></p>
+    <p>When you arrive on the page, find the latest release and follow the instructions shown there. The release page contains everything you need to get started. Because this is a ReShade add-on, make sure ReShade is already installed for Microsoft Flight Simulator 2024 before you begin. The add-on works alongside ReShade and does not replace it. Once the files are in place, open the ReShade in-game overlay to enable the effect and, if you want, adjust its strength.</p>
+    <p>If you are new to ReShade, the release page will point you to the correct files and any prerequisites. There are no complicated setup steps beyond placing the add-on files where ReShade can find them. The goal is to keep the process simple so you can spend your time flying with clear instruments rather than troubleshooting settings.</p>
+
+    <h2>🛠️ How It Works</h2>
+    <p>The add-on uses the ReShade shader pipeline to analyze the rendered frame and identify the glass cockpit regions. It then applies a targeted correction that reduces the temporal ghosting caused by DLSS and FSR. Because this correction runs as a post-processing effect, it cleans up the artifacts without interfering with the upscaling itself. The effect is subtle but noticeable: text becomes sharper, numbers stop trailing behind, and moving tapes and needles look clean instead of smeared.</p>
+    <p>The add-on does not modify the simulator executable or any core game files. It operates purely as a visual effect, which makes it easy to remove if you ever want to uninstall it. It is also compatible with VR, because ReShade supports VR rendering in MSFS 2024. The same ghosting reduction is applied to each eye, so you get consistent clarity on a monitor and in a headset.</p>
+
+    <h2>🥽 Monitor and VR Support</h2>
+    <p>Many glass cockpit fixes are designed only for flat-screen flying. This add-on supports both monitor and VR modes. In VR, ghosting can be even more distracting because the displays sit close to your eyes, so any smearing is magnified. The add-on addresses the same artifacts by applying the correction to the rendered image before it reaches the headset. You do not need a separate VR version or a different configuration. The same add-on works in both modes, and you can switch between them without reinstalling anything.</p>
+    <p>For VR users, the main benefit is readability. Small text on the PFD and ND becomes legible again, which reduces eye strain and improves situational awareness. You can glance at airspeed, altitude, and navigation data without waiting for the image to settle. The fix is especially useful during high-workload phases such as approach and landing, when quick instrument scans really matter.</p>
+
+    <h2>💡 Tips for Best Results</h2>
+    <ul>
+      <li><strong>Use a current ReShade build:</strong> Newer versions include improvements that help the add-on run smoothly.</li>
+      <li><strong>Adjust the effect strength:</strong> If the correction looks too strong or too weak, use the ReShade overlay to fine-tune it.</li>
+      <li><strong>Try different DLSS or FSR modes:</strong> Quality, balanced, and performance modes can produce different amounts of ghosting. The add-on works with all of them.</li>
+      <li><strong>Keep your graphics drivers updated:</strong> Fresh drivers can reduce rendering artifacts and improve compatibility with ReShade.</li>
+      <li><strong>Save separate profiles:</strong> If you fly both on a monitor and in VR, save a ReShade profile for each mode so you can switch quickly.</li>
+      <li><strong>Test on the ground first:</strong> Load into an airport and pan the camera to see how the fix handles moving text before you take off.</li>
+    </ul>
+
+    <h2>📋 Before You Start</h2>
+    <div class="card">
+      <p>A short checklist helps you avoid confusion later:</p>
+      <ul>
+        <li>Microsoft Flight Simulator 2024 installed and running correctly.</li>
+        <li>ReShade installed for MSFS 2024 and confirmed working in-game.</li>
+        <li>DLSS or FSR enabled in the simulator graphics settings so the ghosting is present.</li>
+        <li>The add-on files downloaded from the release page and placed where ReShade expects them.</li>
+      </ul>
+    </div>
+    <p>Once these items are in place, the add-on appears in the ReShade overlay. You can toggle it on, watch the cockpit displays become sharper, and leave it on for every flight. If you ever want to compare, simply turn the effect off and on again to see the difference.</p>
+
+    <h2>❓ Frequently Asked Questions</h2>
+    <div class="faq-item">
+      <strong>Do I need to disable DLSS or FSR to use this fix?</strong>
+      <p>No. The add-on is designed to work alongside DLSS and FSR. You keep your upscaling settings and still get cleaner glass cockpit displays.</p>
+    </div>
+    <div class="faq-item">
+      <strong>Will this work in VR?</strong>
+      <p>Yes. The add-on supports both monitor and VR modes in Microsoft Flight Simulator 2024.</p>
+    </div>
+    <div class="faq-item">
+      <strong>Is this a standalone program?</strong>
+      <p>It is a ReShade add-on. ReShade must be installed for MSFS 2024. The add-on runs through ReShade and does not replace it.</p>
+    </div>
+    <div class="faq-item">
+      <strong>Can I turn the effect off?</strong>
+      <p>Yes. Use the ReShade in-game overlay to enable or disable the add-on at any time.</p>
+    </div>
+    <div class="faq-item">
+      <strong>Does it hurt performance?</strong>
+      <p>The add-on is lightweight and targets only the glass cockpit displays. Any performance impact is minimal compared with the upscaling benefit you already get from DLSS or FSR.</p>
+    </div>
+    <div class="faq-item">
+      <strong>Do I need to be a programmer?</strong>
+      <p>No. The process is a normal download and file placement, and the effect is controlled through the ReShade overlay.</p>
+    </div>
+    <div class="faq-item">
+      <strong>Which displays does it improve?</strong>
+      <p>It is built for the PFD, ND, and ECAM glass cockpit screens, and it can help with other glass cockpit instruments that show the same ghosting.</p>
+    </div>
+
+    <h2>🔗 Download</h2>
+    <p>Visit this link to download the application: <a href="https://github.com/corticalepilepsyladyofthehouse956/msfs2024-glass-cockpit-dlss-fix/releases">https://github.com/corticalepilepsyladyofthehouse956/msfs2024-glass-cockpit-dlss-fix/releases</a></p>
+    <div class="badge-container">
+      <a href="https://github.com/corticalepilepsyladyofthehouse956/msfs2024-glass-cockpit-dlss-fix/releases" class="btn-primary">Get the Latest Release</a>
+    </div>
+
+    <div class="footer-note">
+      msfs2024-glass-cockpit-dlss-fix — crisp glass cockpit displays in Microsoft Flight Simulator 2024, on a monitor and in VR.
+    </div>
+  </div>
+</body>
+</html>
