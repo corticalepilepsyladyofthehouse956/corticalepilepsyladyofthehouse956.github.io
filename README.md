@@ -20,3 +20,10 @@ Copyright (c) 2026, neverantes.
 
 Linked applications are separate works; this website license does not change
 their licenses or third-party notices.
+
+## Interface palette
+
+`assets/style.css` keeps the dark surfaces, text and control states in semantic
+CSS variables aligned with AON’s monochrome dark theme. Reuse these variables
+for new elements. The colored names in the illustrative chat represent profile
+colors, as they do in AON; they are not interface accents.
